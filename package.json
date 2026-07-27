@@ -17,6 +17,8 @@
     "shortlist": "tsx scripts/shortlist.ts",
     "capture": "tsx scripts/capture-research.ts",
     "capture:plan": "tsx scripts/capture-research.ts -- --plan-only",
+    "enrich": "tsx scripts/enrich-research.ts",
+    "enrich:plan": "tsx scripts/enrich-research.ts -- --plan-only",
     "verify": "pnpm schemas:check && pnpm typecheck && pnpm validate && pnpm test"
   },
   "dependencies": {

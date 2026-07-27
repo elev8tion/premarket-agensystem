@@ -1,0 +1,37 @@
+[
+  {
+    "symbol": "ABCD",
+    "currentMorningVolume": 5000000,
+    "threeMonthAverageDailyVolume": 50000,
+    "country": "US",
+    "baselinePrice0700": "3.50",
+    "peakPrice": "9.00",
+    "catalysts": [
+      {
+        "kind": "issuer-release",
+        "headline": "Company announces major contract award",
+        "source": "issuer IR page via browser",
+        "publishedAt": "2026-07-27T10:05:00Z",
+        "url": "https://example.test/abcd-release"
+      }
+    ],
+    "sources": ["https://example.test/abcd-release"]
+  },
+  {
+    "symbol": "EFGH",
+    "currentMorningVolume": 800000,
+    "threeMonthAverageDailyVolume": 100000,
+    "country": "UK",
+    "baselinePrice0700": "2.00",
+    "peakPrice": "3.40",
+    "catalysts": [
+      {
+        "kind": "regulatory-filing",
+        "headline": "Material agreement filing",
+        "source": "regulator site via browser",
+        "publishedAt": "2026-07-26T21:10:00Z"
+      }
+    ],
+    "sources": ["https://example.test/efgh-filing"]
+  }
+]
