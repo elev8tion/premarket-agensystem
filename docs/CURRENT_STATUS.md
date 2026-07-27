@@ -3,6 +3,8 @@
 Last updated: 2026-07-27  
 Head: manual pre-market shortlist desk (human places trades)
 
+**Your day-to-day path:** [`docs/USER_WORKFLOW.md`](USER_WORKFLOW.md)
+
 ## Goal (from blueprint)
 
 Each pre-market session:
@@ -90,6 +92,15 @@ Shortlist text includes:
 - Rejected rows with reason codes  
 - Explicit note that **you** place the order  
 
+## What is blocking real (non-demo) use
+
+1. **No default live gainers URL** — capture requires a public page our HTML table parser understands.  
+2. **Enrichment is still operator-heavy** — volume, country, 07:00, peak, catalysts are not auto-filled from most live sites.  
+3. **No single morning button** — capture / enrich / shortlist are separate commands.  
+4. **No 15-minute auto rescan** — re-run manually.  
+
+The shortlist **math and UI work**. Live **data collection** is the gap. See [`USER_WORKFLOW.md`](USER_WORKFLOW.md).
+
 ## Next work (priority order)
 
 ### 1. Real morning dry-run
@@ -98,10 +109,10 @@ Run capture → enrich → shortlist against a live public pre-market gainers pa
 
 ### 2. Harden the loop
 
-- Site-specific gainers parsers as needed  
-- Faster batch enrichment  
-- Single command: capture → enrich → shortlist  
-- Dated operator report file (markdown/JSON)  
+- Default gainers source that works every morning  
+- Faster / less manual enrichment  
+- Single command: capture → enrich → shortlist HTML  
+- Dated operator report file  
 
 ### 3. After the loop is reliable
 

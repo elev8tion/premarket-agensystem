@@ -52,7 +52,8 @@ docs/CURRENT_STATUS.md
 
 ## Docs
 
-- **Status + next steps:** [`docs/CURRENT_STATUS.md`](docs/CURRENT_STATUS.md)  
+- **Your workflow (start here):** [`docs/USER_WORKFLOW.md`](docs/USER_WORKFLOW.md)  
+- **Status + blockers:** [`docs/CURRENT_STATUS.md`](docs/CURRENT_STATUS.md)  
 - Blueprint: [`pre-market-momentum-trading-workflow.agent.json`](pre-market-momentum-trading-workflow.agent.json)  
 - Architecture map: [`docs/reference-inspiration-map.md`](docs/reference-inspiration-map.md)  
 
