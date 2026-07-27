@@ -25,7 +25,13 @@ importers:
         specifier: ^3.2.3
         version: 3.2.7(@types/node@22.20.1)(tsx@4.23.1)
 
+  packages/browser-ingest: {}
+
   packages/contracts: {}
+
+  packages/manual-desk: {}
+
+  packages/strategy: {}
 
 packages:
 
