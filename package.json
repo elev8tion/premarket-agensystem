@@ -12,6 +12,7 @@
     "validate:contribution": "tsx scripts/validate-config.ts --contribution",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "shortlist": "tsx scripts/shortlist.ts",
     "verify": "pnpm schemas:check && pnpm typecheck && pnpm validate && pnpm test"
   },
   "dependencies": {

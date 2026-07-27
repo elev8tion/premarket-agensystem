@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-07-27T12:10:00Z",
+  "sessionLocalDate": "2026-07-27",
+  "timezone": "America/New_York",
+  "sourceNotes": [
+    "Example browser-research packet for offline shortlist testing",
+    "Replace with live browser-agent capture before a real session"
+  ],
+  "gainers": [
+    {
+      "rank": 1,
+      "symbol": "ABCD",
+      "preMarketGainPercent": "120.00",
+      "lastPrice": "8.40",
+      "source": "browser:example-gainer-board",
+      "observedAt": "2026-07-27T11:30:00Z"
+    },
+    {
+      "rank": 2,
+      "symbol": "EFGH",
+      "preMarketGainPercent": "65.00",
+      "lastPrice": "3.20",
+      "source": "browser:example-gainer-board",
+      "observedAt": "2026-07-27T11:30:00Z"
+    },
+    {
+      "rank": 3,
+      "symbol": "IJKL",
+      "preMarketGainPercent": "40.00",
+      "lastPrice": "12.00",
+      "source": "browser:example-gainer-board",
+      "observedAt": "2026-07-27T11:30:00Z"
+    },
+    {
+      "rank": 4,
+      "symbol": "MNOP",
+      "preMarketGainPercent": "90.00",
+      "lastPrice": "0.80",
+      "source": "browser:example-gainer-board",
+      "observedAt": "2026-07-27T11:30:00Z"
+    },
+    {
+      "rank": 5,
+      "symbol": "QRST",
+      "preMarketGainPercent": "110.00",
+      "lastPrice": "6.50",
+      "source": "browser:example-gainer-board",
+      "observedAt": "2026-07-27T11:30:00Z"
+    }
+  ],
+  "candidates": [
+    {
+      "symbol": "ABCD",
+      "currentPrice": "8.40",
+      "currentMorningVolume": 5000000,
+      "threeMonthAverageDailyVolume": 50000,
+      "country": "US",
+      "baselinePrice0700": "3.50",
+      "peakPrice": "9.00",
+      "catalysts": [
+        {
+          "kind": "issuer-release",
+          "headline": "Company announces major contract award",
+          "source": "issuer IR page via browser",
+          "publishedAt": "2026-07-27T10:05:00Z",
+          "url": "https://example.test/abcd-release"
+        }
+      ],
+      "sources": ["https://example.test/gainers", "https://example.test/abcd-release"]
+    },
+    {
+      "symbol": "EFGH",
+      "currentPrice": "3.20",
+      "currentMorningVolume": 800000,
+      "threeMonthAverageDailyVolume": 100000,
+      "country": "UK",
+      "baselinePrice0700": "2.00",
+      "peakPrice": "3.40",
+      "catalysts": [
+        {
+          "kind": "regulatory-filing",
+          "headline": "Material agreement filing",
+          "source": "regulator site via browser",
+          "publishedAt": "2026-07-26T21:10:00Z"
+        }
+      ],
+      "sources": ["https://example.test/gainers", "https://example.test/efgh-filing"]
+    },
+    {
+      "symbol": "IJKL",
+      "currentPrice": "12.00",
+      "currentMorningVolume": 200000,
+      "threeMonthAverageDailyVolume": 180000,
+      "country": "US",
+      "baselinePrice0700": "10.00",
+      "peakPrice": "14.00",
+      "catalysts": [
+        {
+          "kind": "issuer-release",
+          "headline": "Product update",
+          "source": "issuer site",
+          "publishedAt": "2026-07-27T09:00:00Z"
+        }
+      ],
+      "sources": ["https://example.test/ijkl"]
+    },
+    {
+      "symbol": "MNOP",
+      "currentPrice": "0.80",
+      "currentMorningVolume": 2000000,
+      "threeMonthAverageDailyVolume": 20000,
+      "country": "US",
+      "baselinePrice0700": "0.40",
+      "peakPrice": "0.90",
+      "catalysts": [
+        {
+          "kind": "issuer-release",
+          "headline": "News item",
+          "source": "issuer site",
+          "publishedAt": "2026-07-27T08:00:00Z"
+        }
+      ],
+      "sources": ["https://example.test/mnop"]
+    },
+    {
+      "symbol": "QRST",
+      "currentPrice": "6.50",
+      "currentMorningVolume": 3000000,
+      "threeMonthAverageDailyVolume": 30000,
+      "country": "China",
+      "baselinePrice0700": "2.50",
+      "peakPrice": "7.00",
+      "catalysts": [
+        {
+          "kind": "issuer-release",
+          "headline": "Partnership announcement",
+          "source": "issuer site",
+          "publishedAt": "2026-07-27T07:30:00Z",
+          "independentConfirmation": false
+        }
+      ],
+      "sources": ["https://example.test/qrst"]
+    }
+  ]
+}
