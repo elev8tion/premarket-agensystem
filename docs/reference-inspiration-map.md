@@ -1,58 +1,62 @@
 # Integration architecture map
 
+## Current product path
+
+**Manual shortlist desk** — browser research in, calculations out, human places orders.
+
+See [`docs/CURRENT_STATUS.md`](CURRENT_STATUS.md) for the live workflow and next steps.
+
 ## Capability map
 
 | Need | Target | Status |
 |---|---|---|
-| Machine-checkable integration facts | `packages/contracts/src/*-registry.ts` | Applied |
-| Fail-closed configuration | `packages/contracts/src/validation.ts`, `scripts/validate-config.ts` | Applied |
-| Separate broker, data, catalyst, and venue decisions | `config/registries/`, `config/decisions/integration-matrix.json` | Applied |
-| Provider discovery dimensions | Service kinds, environments, capabilities, hard gates | Applied |
-| Official vs independent source roles | `source-registry.ts` | Applied |
-| Venue, timezone, session, calendar config | `exchange-registry.ts` | Applied |
-| Candidate intake and evidence requirements | `config/contribution-policy.json`, `CONTRIBUTING.md`, PR template, CI | Applied |
-| Future immutable evidence and fixture integrity | Event-store hashing | Later phase |
+| Strategy defaults from blueprint | `config/strategy.defaults.json`, `packages/strategy` | Applied |
+| Qualification filters | `packages/strategy` qualify | Applied |
+| 07:00 baseline momentum + dip/profit math | `packages/strategy` momentum | Applied |
+| Browser research packet | `packages/browser-ingest` | Applied |
+| Capture public gainers table | `pnpm capture` | Applied |
+| Per-symbol enrichment | `pnpm enrich` | Applied |
+| Operator shortlist | `pnpm shortlist` / `packages/manual-desk` | Applied |
+| Machine-checkable provider/source registries | `packages/contracts`, `config/registries` | Available; not required for manual path |
+| Fail-closed config validation | `packages/contracts` + strategy config | Applied |
+| Auto broker execution | — | Deferred (human places trades) |
+| Future event-store / UI / Pi extension | later phases | Not started on this path |
 
 ## Identity rules
 
-- Project records use neutral identifiers: `provider-NNNN`, `source-NNNN`, `exchange-NNNN`, `evidence-NNNN`, `decision-*`, and `criterion-*`.
-- Registry records contain no credentials, account identifiers, authenticated URLs, or secret-bearing query parameters.
+- Strategy symbols are uppercase tickers from research packets.  
+- Registry records (if used) use neutral IDs: `provider-NNNN`, `source-NNNN`, `exchange-NNNN`.  
+- Registry/research records contain no credentials or secret-bearing URLs.  
 
 ## What is in place
 
-1. Node 22, pnpm, TypeScript, TypeBox, and Vitest foundation.
-2. Provider, catalyst-source, exchange, decision-matrix, and contribution-policy contracts.
-3. Seeded candidate registries and five unresolved paper-only owner decisions.
-4. Immutable hard-gate and scoring specifications.
-5. Evidence-backed selection validation, paper-capability checks, cross-reference checks, and operator-independence checks.
-6. Contribution governance, generated JSON Schemas, deterministic CI validation, and tests.
-7. Readiness command that fails closed until all five owner decisions are approved and selected.
+1. Node 22, pnpm, TypeScript, Vitest, Playwright.  
+2. Strategy engine: config emit, qualify, momentum, profit decay.  
+3. Browser capture → enrich → shortlist pipeline.  
+4. Fixtures and 57 automated tests.  
+5. Optional Phase 0 provider/source registries (candidate research only).  
 
 ## Remaining roadmap
 
-### Gate A — Complete Phase 0 selections
+### Now — harden manual desk
 
-- Approve candidates from official operator documentation.
-- Complete hard gates and scores.
-- Record owner rationale.
-- Require `pnpm readiness` to pass.
+1. Real morning dry-run on a live public gainers page.  
+2. Site-specific parsers as needed.  
+3. Batch enrichment + one-shot session command.  
+4. Dated operator report output.  
 
-### Gate B — Operational risk configuration
+### Next — operator comfort
 
-Define maximum order notional, shares, symbol/gross exposure, concurrent positions, buying-power reserve, daily loss/drawdown, quote age, spread/slippage, liquidity, stop loss, hard flat deadline, late-fill policy, halt policy, extended-hours/TIF policy, tick policy, missing-07:00 policy, and country policy.
+- Session history / replay  
+- Exit reminders (15-minute profit decay)  
 
-### Gate C — Deterministic simulator
+### Later — only if requested
 
-Implement configuration snapshots, pure strategy calculations, exchange-aware scheduling, the state machine, SQLite WAL event store, transactional outbox, market/news/broker simulators, and blueprint evals as tests.
+- Broker paper API  
+- Daemon / event store / web UI / Pi extension from `AGENTIC_SYSTEM_BUILD_PLAN.md`  
 
-### Gate D — Reconciliation proof
+## Related docs
 
-Inject timeout-after-acceptance, duplicate delivery, partial fills, cancellation races, stale data, halts, database failure, and process crashes. Every run must converge to authoritative broker truth.
-
-### Gate E — Supervisory surfaces
-
-Add bounded Pi agents, authenticated APIs, WebSocket projections, operator UI, and Pi TUI extension. Keep broker credentials and arbitrary broker HTTP outside Pi.
-
-### Gate F — Paper and shadow operation
-
-Run historical replay, deterministic simulation, paper broker with live data, and multi-week shadow operation. Live mode remains hard-disabled until security, broker, and risk-owner reviews approve a signed live configuration.
+- [`docs/CURRENT_STATUS.md`](CURRENT_STATUS.md)  
+- [`docs/phase0-candidate-brief.md`](phase0-candidate-brief.md) — optional provider notes; not blocking manual path  
+- `AGENTIC_SYSTEM_BUILD_PLAN.md` — long-range architecture beyond current manual desk  

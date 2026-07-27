@@ -1,5 +1,7 @@
 # Pre-Market Momentum Agentic System — Build Plan
 
+> **Current implementation path (2026-07-27):** manual shortlist desk with browser research and human-placed orders. See `docs/CURRENT_STATUS.md` and `README.md`. The phases below remain the long-range architecture; auto-broker execution is deferred.
+
 ## 1. Decision
 
 Build this as two connected systems:

@@ -2,6 +2,8 @@
 
 Retrieved: 2026-07-27. All registry entries remain `candidate`. No owner selection has been made. `pnpm readiness` still fails closed.
 
+**Current product path does not depend on these selections.** The live desk uses browser research + manual order placement (`docs/CURRENT_STATUS.md`). This brief is optional reference if broker/API integrations are added later.
+
 Inclusion is not endorsement and not approval.
 
 ## Broker candidates
