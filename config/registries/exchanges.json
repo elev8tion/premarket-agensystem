@@ -1,5 +1,70 @@
 {
   "schemaVersion": 1,
   "registryType": "exchanges",
-  "entries": []
+  "entries": [
+    {
+      "id": "exchange-0001",
+      "displayName": "The Nasdaq Stock Market",
+      "operatorName": "The Nasdaq Stock Market LLC",
+      "status": "candidate",
+      "venueCode": "XNAS",
+      "countryCode": "US",
+      "timezone": "America/New_York",
+      "currencyCode": "USD",
+      "regularSessionLocal": {
+        "opensAt": "09:30",
+        "closesAt": "16:00"
+      },
+      "supportsEarlyClose": true,
+      "calendarProviderId": "provider-0002",
+      "officialSourceId": "source-0002",
+      "evidence": [
+        {
+          "id": "evidence-0001",
+          "kind": "primary-documentation",
+          "url": "https://www.nasdaqtrader.com/Trader.aspx?id=Calendar",
+          "retrievedOn": "2026-07-27"
+        },
+        {
+          "id": "evidence-0002",
+          "kind": "market-calendar",
+          "url": "https://www.nasdaqtrader.com/content/technicalsupport/tradingcalendar.pdf",
+          "retrievedOn": "2026-07-27"
+        }
+      ],
+      "lastReviewedOn": "2026-07-27"
+    },
+    {
+      "id": "exchange-0002",
+      "displayName": "New York Stock Exchange",
+      "operatorName": "New York Stock Exchange LLC",
+      "status": "candidate",
+      "venueCode": "XNYS",
+      "countryCode": "US",
+      "timezone": "America/New_York",
+      "currencyCode": "USD",
+      "regularSessionLocal": {
+        "opensAt": "09:30",
+        "closesAt": "16:00"
+      },
+      "supportsEarlyClose": true,
+      "calendarProviderId": "provider-0002",
+      "officialSourceId": "source-0003",
+      "evidence": [
+        {
+          "id": "evidence-0001",
+          "kind": "primary-documentation",
+          "url": "https://www.nyse.com/markets/hours-calendars",
+          "retrievedOn": "2026-07-27"
+        },
+        {
+          "id": "evidence-0002",
+          "kind": "market-calendar",
+          "url": "https://www.nyse.com/publicdocs/nyse/ICE_NYSE_2026_Yearly_Trading_Calendar.pdf",
+          "retrievedOn": "2026-07-27"
+        }
+      ],
+      "lastReviewedOn": "2026-07-27"
+    }
+  ]
 }

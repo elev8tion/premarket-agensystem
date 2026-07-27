@@ -12,16 +12,20 @@ async function committed() {
 }
 
 describe("committed Phase 0 configuration", () => {
-  it("passes full validation while remaining paper-only and empty", async () => {
+  it("passes full validation while remaining paper-only and unselected", async () => {
     const config = await committed();
     const report = validateRepositoryConfig(config);
     expect(report.issues).toEqual([]);
     expect(report.valid).toBe(true);
     expect(report.ready).toBe(false);
     expect(config.decisions.operatingMode).toBe("paper-only");
-    expect(config.providers.entries).toEqual([]);
-    expect(config.sources.entries).toEqual([]);
-    expect(config.exchanges.entries).toEqual([]);
+    expect(config.decisions.decisions.every((decision: { status: string }) => decision.status === "unresolved")).toBe(true);
+    expect(config.providers.entries.length).toBeGreaterThan(0);
+    expect(config.sources.entries.length).toBeGreaterThan(0);
+    expect(config.exchanges.entries.length).toBeGreaterThan(0);
+    expect(config.providers.entries.every((entry: { status: string }) => entry.status === "candidate")).toBe(true);
+    expect(config.sources.entries.every((entry: { status: string }) => entry.status === "candidate")).toBe(true);
+    expect(config.exchanges.entries.every((entry: { status: string }) => entry.status === "candidate")).toBe(true);
   });
 
   it("is not ready until all five owner decisions are made", async () => {

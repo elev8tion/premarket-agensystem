@@ -1,5 +1,124 @@
 {
   "schemaVersion": 1,
   "registryType": "sources",
-  "entries": []
+  "entries": [
+    {
+      "id": "source-0001",
+      "displayName": "SEC EDGAR Public Filings",
+      "operatorName": "U.S. Securities and Exchange Commission",
+      "status": "candidate",
+      "roles": ["official-regulatory-filing"],
+      "canonicalHosts": ["www.sec.gov", "data.sec.gov"],
+      "accessModes": ["api", "web"],
+      "coverage": {
+        "kind": "countries",
+        "countryCodes": ["US"]
+      },
+      "evidence": [
+        {
+          "id": "evidence-0001",
+          "kind": "primary-documentation",
+          "url": "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+          "retrievedOn": "2026-07-27"
+        },
+        {
+          "id": "evidence-0002",
+          "kind": "primary-documentation",
+          "url": "https://data.sec.gov/",
+          "retrievedOn": "2026-07-27"
+        }
+      ],
+      "lastReviewedOn": "2026-07-27"
+    },
+    {
+      "id": "source-0002",
+      "displayName": "Nasdaq Trader Market Notices and Calendar",
+      "operatorName": "The Nasdaq Stock Market LLC",
+      "status": "candidate",
+      "roles": ["official-exchange-notice"],
+      "canonicalHosts": ["www.nasdaqtrader.com"],
+      "accessModes": ["web"],
+      "coverage": {
+        "kind": "countries",
+        "countryCodes": ["US"]
+      },
+      "evidence": [
+        {
+          "id": "evidence-0001",
+          "kind": "primary-documentation",
+          "url": "https://www.nasdaqtrader.com/Trader.aspx?id=Calendar",
+          "retrievedOn": "2026-07-27"
+        },
+        {
+          "id": "evidence-0002",
+          "kind": "market-calendar",
+          "url": "https://www.nasdaqtrader.com/content/technicalsupport/tradingcalendar.pdf",
+          "retrievedOn": "2026-07-27"
+        }
+      ],
+      "lastReviewedOn": "2026-07-27"
+    },
+    {
+      "id": "source-0003",
+      "displayName": "NYSE Holidays and Trading Hours",
+      "operatorName": "New York Stock Exchange LLC",
+      "status": "candidate",
+      "roles": ["official-exchange-notice"],
+      "canonicalHosts": ["www.nyse.com"],
+      "accessModes": ["web"],
+      "coverage": {
+        "kind": "countries",
+        "countryCodes": ["US"]
+      },
+      "evidence": [
+        {
+          "id": "evidence-0001",
+          "kind": "primary-documentation",
+          "url": "https://www.nyse.com/markets/hours-calendars",
+          "retrievedOn": "2026-07-27"
+        },
+        {
+          "id": "evidence-0002",
+          "kind": "market-calendar",
+          "url": "https://www.nyse.com/publicdocs/nyse/ICE_NYSE_2026_Yearly_Trading_Calendar.pdf",
+          "retrievedOn": "2026-07-27"
+        }
+      ],
+      "lastReviewedOn": "2026-07-27"
+    },
+    {
+      "id": "source-0004",
+      "displayName": "Benzinga News and Press Releases API",
+      "operatorName": "Accretive Capital LLC d/b/a Benzinga",
+      "status": "candidate",
+      "roles": ["independent-corroboration"],
+      "canonicalHosts": ["www.benzinga.com", "docs.benzinga.com", "api.benzinga.com"],
+      "accessModes": ["api"],
+      "coverage": {
+        "kind": "global",
+        "countryCodes": []
+      },
+      "evidence": [
+        {
+          "id": "evidence-0001",
+          "kind": "primary-documentation",
+          "url": "https://docs.benzinga.com/api-reference/news-api/overview",
+          "retrievedOn": "2026-07-27"
+        },
+        {
+          "id": "evidence-0002",
+          "kind": "primary-documentation",
+          "url": "https://docs.benzinga.com/api-reference/news-api/press-releases/overview",
+          "retrievedOn": "2026-07-27"
+        },
+        {
+          "id": "evidence-0003",
+          "kind": "legal-terms",
+          "url": "https://www.benzinga.com/terms-and-conditions",
+          "retrievedOn": "2026-07-27"
+        }
+      ],
+      "lastReviewedOn": "2026-07-27"
+    }
+  ]
 }
