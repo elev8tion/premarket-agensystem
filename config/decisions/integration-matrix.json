@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "operatingMode": "paper-only",
+  "scoringScale": {
+    "minimum": 0,
+    "maximum": 5
+  },
+  "criteria": [
+    {
+      "id": "criterion-paper-environment",
+      "label": "Provides an isolated paper execution environment",
+      "kind": "hard-gate",
+      "weight": 0,
+      "appliesTo": ["broker"]
+    },
+    {
+      "id": "criterion-credential-isolation",
+      "label": "Supports credentials isolated by environment and purpose",
+      "kind": "hard-gate",
+      "weight": 0,
+      "appliesTo": ["broker", "market-data"]
+    },
+    {
+      "id": "criterion-client-order-reconciliation",
+      "label": "Supports client order identity and state reconciliation",
+      "kind": "hard-gate",
+      "weight": 0,
+      "appliesTo": ["broker"]
+    },
+    {
+      "id": "criterion-timestamped-premarket-data",
+      "label": "Provides timestamped data for the pre-market window",
+      "kind": "hard-gate",
+      "weight": 0,
+      "appliesTo": ["market-data"]
+    },
+    {
+      "id": "criterion-official-publication-provenance",
+      "label": "Establishes provenance for official publications",
+      "kind": "hard-gate",
+      "weight": 0,
+      "appliesTo": ["official-catalyst"]
+    },
+    {
+      "id": "criterion-independent-operator",
+      "label": "Has an operator independent from the official source",
+      "kind": "hard-gate",
+      "weight": 0,
+      "appliesTo": ["independent-corroboration"]
+    },
+    {
+      "id": "criterion-timezone-holidays-early-closes",
+      "label": "Covers timezone, holidays, and early-close behavior",
+      "kind": "hard-gate",
+      "weight": 0,
+      "appliesTo": ["primary-exchange"]
+    },
+    {
+      "id": "criterion-automation-permitted",
+      "label": "Published terms permit the intended automated access",
+      "kind": "hard-gate",
+      "weight": 0,
+      "appliesTo": ["broker", "market-data", "official-catalyst", "independent-corroboration", "primary-exchange"]
+    },
+    {
+      "id": "criterion-documentation-quality",
+      "label": "Documentation is complete and precise",
+      "kind": "scored",
+      "weight": 25,
+      "appliesTo": ["broker", "market-data", "official-catalyst", "independent-corroboration", "primary-exchange"]
+    },
+    {
+      "id": "criterion-operational-transparency",
+      "label": "Operational status and change information are visible",
+      "kind": "scored",
+      "weight": 20,
+      "appliesTo": ["broker", "market-data", "official-catalyst", "independent-corroboration", "primary-exchange"]
+    },
+    {
+      "id": "criterion-rate-limit-fit",
+      "label": "Published access limits fit the planned workload",
+      "kind": "scored",
+      "weight": 20,
+      "appliesTo": ["broker", "market-data", "official-catalyst", "independent-corroboration"]
+    },
+    {
+      "id": "criterion-adapter-complexity",
+      "label": "Integration can remain narrow and maintainable",
+      "kind": "scored",
+      "weight": 20,
+      "appliesTo": ["broker", "market-data", "official-catalyst", "independent-corroboration", "primary-exchange"]
+    },
+    {
+      "id": "criterion-cost-fit",
+      "label": "Expected paper-phase cost fits the operating budget",
+      "kind": "scored",
+      "weight": 15,
+      "appliesTo": ["broker", "market-data", "official-catalyst", "independent-corroboration", "primary-exchange"]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "decision-broker",
+      "kind": "broker",
+      "owner": "product-owner",
+      "status": "unresolved",
+      "blockingReason": "Independent candidate research and owner review are pending.",
+      "selectionRationale": null,
+      "candidates": []
+    },
+    {
+      "id": "decision-market-data",
+      "kind": "market-data",
+      "owner": "product-owner",
+      "status": "unresolved",
+      "blockingReason": "Independent candidate research and owner review are pending.",
+      "selectionRationale": null,
+      "candidates": []
+    },
+    {
+      "id": "decision-official-catalyst",
+      "kind": "official-catalyst",
+      "owner": "product-owner",
+      "status": "unresolved",
+      "blockingReason": "Independent candidate research and owner review are pending.",
+      "selectionRationale": null,
+      "candidates": []
+    },
+    {
+      "id": "decision-independent-corroboration",
+      "kind": "independent-corroboration",
+      "owner": "product-owner",
+      "status": "unresolved",
+      "blockingReason": "Independent candidate research and owner review are pending.",
+      "selectionRationale": null,
+      "candidates": []
+    },
+    {
+      "id": "decision-primary-exchange",
+      "kind": "primary-exchange",
+      "owner": "product-owner",
+      "status": "unresolved",
+      "blockingReason": "Independent candidate research and owner review are pending.",
+      "selectionRationale": null,
+      "candidates": []
+    }
+  ]
+}

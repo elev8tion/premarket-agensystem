@@ -1,0 +1,32 @@
+import { readFile } from "node:fs/promises";
+import { describe, expect, it } from "vitest";
+import { validateRepositoryConfig } from "../packages/contracts/src/index.js";
+
+async function load(path: string) { return JSON.parse(await readFile(path, "utf8")); }
+async function committed() {
+  const [providers, sources, exchanges, decisions, contributionPolicy] = await Promise.all([
+    load("config/registries/providers.json"), load("config/registries/sources.json"), load("config/registries/exchanges.json"),
+    load("config/decisions/integration-matrix.json"), load("config/contribution-policy.json"),
+  ]);
+  return { providers, sources, exchanges, decisions, contributionPolicy };
+}
+
+describe("committed Phase 0 configuration", () => {
+  it("passes full validation while remaining paper-only and empty", async () => {
+    const config = await committed();
+    const report = validateRepositoryConfig(config);
+    expect(report.issues).toEqual([]);
+    expect(report.valid).toBe(true);
+    expect(report.ready).toBe(false);
+    expect(config.decisions.operatingMode).toBe("paper-only");
+    expect(config.providers.entries).toEqual([]);
+    expect(config.sources.entries).toEqual([]);
+    expect(config.exchanges.entries).toEqual([]);
+  });
+
+  it("is not ready until all five owner decisions are made", async () => {
+    const report = validateRepositoryConfig(await committed(), { requireResolved: true });
+    expect(report.ready).toBe(false);
+    expect(report.issues.filter((item) => item.code === "readiness.decision.unresolved")).toHaveLength(5);
+  });
+});

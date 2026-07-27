@@ -1,0 +1,190 @@
+{
+  "$id": "urn:premarket-system:contribution-policy:v1",
+  "additionalProperties": false,
+  "properties": {
+    "forbiddenUrlQueryKeys": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "newEntryStatus": {
+      "const": "candidate",
+      "type": "string"
+    },
+    "prohibitedArtifactExtensions": {
+      "items": {
+        "pattern": "^\\.[a-z0-9]+$",
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "registryFiles": {
+      "additionalItems": false,
+      "items": [
+        {
+          "const": "config/registries/providers.json",
+          "type": "string"
+        },
+        {
+          "const": "config/registries/sources.json",
+          "type": "string"
+        },
+        {
+          "const": "config/registries/exchanges.json",
+          "type": "string"
+        }
+      ],
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "requiredAttestations": {
+      "items": {
+        "anyOf": [
+          {
+            "const": "independent-primary-research",
+            "type": "string"
+          },
+          {
+            "const": "original-wording",
+            "type": "string"
+          },
+          {
+            "const": "project-assigned-identifiers",
+            "type": "string"
+          },
+          {
+            "const": "no-transferred-code-or-media",
+            "type": "string"
+          },
+          {
+            "const": "no-secrets",
+            "type": "string"
+          }
+        ]
+      },
+      "maxItems": 5,
+      "minItems": 5,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "requiredEvidenceKinds": {
+      "additionalProperties": false,
+      "properties": {
+        "exchanges": {
+          "items": {
+            "anyOf": [
+              {
+                "const": "primary-documentation",
+                "type": "string"
+              },
+              {
+                "const": "legal-terms",
+                "type": "string"
+              },
+              {
+                "const": "service-status",
+                "type": "string"
+              },
+              {
+                "const": "market-calendar",
+                "type": "string"
+              },
+              {
+                "const": "regulatory-record",
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "providers": {
+          "items": {
+            "anyOf": [
+              {
+                "const": "primary-documentation",
+                "type": "string"
+              },
+              {
+                "const": "legal-terms",
+                "type": "string"
+              },
+              {
+                "const": "service-status",
+                "type": "string"
+              },
+              {
+                "const": "market-calendar",
+                "type": "string"
+              },
+              {
+                "const": "regulatory-record",
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "sources": {
+          "items": {
+            "anyOf": [
+              {
+                "const": "primary-documentation",
+                "type": "string"
+              },
+              {
+                "const": "legal-terms",
+                "type": "string"
+              },
+              {
+                "const": "service-status",
+                "type": "string"
+              },
+              {
+                "const": "market-calendar",
+                "type": "string"
+              },
+              {
+                "const": "regulatory-record",
+                "type": "string"
+              }
+            ]
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "providers",
+        "sources",
+        "exchanges"
+      ],
+      "type": "object"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "type": "number"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "registryFiles",
+    "newEntryStatus",
+    "requiredEvidenceKinds",
+    "forbiddenUrlQueryKeys",
+    "prohibitedArtifactExtensions",
+    "requiredAttestations"
+  ],
+  "type": "object"
+}

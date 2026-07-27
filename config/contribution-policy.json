@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "registryFiles": [
+    "config/registries/providers.json",
+    "config/registries/sources.json",
+    "config/registries/exchanges.json"
+  ],
+  "newEntryStatus": "candidate",
+  "requiredEvidenceKinds": {
+    "providers": ["primary-documentation", "legal-terms"],
+    "sources": ["primary-documentation"],
+    "exchanges": ["primary-documentation", "market-calendar"]
+  },
+  "forbiddenUrlQueryKeys": ["token", "secret", "signature", "api_key", "apikey"],
+  "prohibitedArtifactExtensions": [".bmp", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"],
+  "requiredAttestations": [
+    "independent-primary-research",
+    "original-wording",
+    "project-assigned-identifiers",
+    "no-transferred-code-or-media",
+    "no-secrets"
+  ]
+}

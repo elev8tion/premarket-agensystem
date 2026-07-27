@@ -1,0 +1,34 @@
+name: Validate Phase 0 registries
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.0.8
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - name: Validate registry contribution
+        if: github.event_name == 'pull_request'
+        run: |
+          if git diff --quiet "origin/${{ github.base_ref }}" -- config/registries config/decisions config/contribution-policy.json; then
+            echo "No registry or decision changes require contribution comparison."
+          else
+            pnpm validate:contribution -- --base-ref "origin/${{ github.base_ref }}"
+          fi

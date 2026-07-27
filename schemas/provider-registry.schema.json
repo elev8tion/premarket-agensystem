@@ -1,0 +1,289 @@
+{
+  "$id": "urn:premarket-system:provider-registry:v1",
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "capabilities": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "availability": {
+                  "anyOf": [
+                    {
+                      "const": "available",
+                      "type": "string"
+                    },
+                    {
+                      "const": "unavailable",
+                      "type": "string"
+                    },
+                    {
+                      "const": "unknown",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "code": {
+                  "anyOf": [
+                    {
+                      "const": "paper-orders",
+                      "type": "string"
+                    },
+                    {
+                      "const": "client-order-id",
+                      "type": "string"
+                    },
+                    {
+                      "const": "order-reconciliation",
+                      "type": "string"
+                    },
+                    {
+                      "const": "partial-fill-events",
+                      "type": "string"
+                    },
+                    {
+                      "const": "extended-hours-orders",
+                      "type": "string"
+                    },
+                    {
+                      "const": "real-time-quotes",
+                      "type": "string"
+                    },
+                    {
+                      "const": "quote-timestamps",
+                      "type": "string"
+                    },
+                    {
+                      "const": "top-movers",
+                      "type": "string"
+                    },
+                    {
+                      "const": "historical-daily-bars",
+                      "type": "string"
+                    },
+                    {
+                      "const": "exchange-calendar",
+                      "type": "string"
+                    },
+                    {
+                      "const": "holidays",
+                      "type": "string"
+                    },
+                    {
+                      "const": "early-closes",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "environments": {
+                  "items": {
+                    "anyOf": [
+                      {
+                        "const": "sandbox",
+                        "type": "string"
+                      },
+                      {
+                        "const": "paper",
+                        "type": "string"
+                      },
+                      {
+                        "const": "live",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "evidenceIds": {
+                  "items": {
+                    "pattern": "^evidence-[0-9]{4}$",
+                    "type": "string"
+                  },
+                  "minItems": 1,
+                  "type": "array",
+                  "uniqueItems": true
+                }
+              },
+              "required": [
+                "code",
+                "availability",
+                "environments",
+                "evidenceIds"
+              ],
+              "type": "object"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "displayName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "environments": {
+            "items": {
+              "anyOf": [
+                {
+                  "const": "sandbox",
+                  "type": "string"
+                },
+                {
+                  "const": "paper",
+                  "type": "string"
+                },
+                {
+                  "const": "live",
+                  "type": "string"
+                }
+              ]
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "evidence": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "pattern": "^evidence-[0-9]{4}$",
+                  "type": "string"
+                },
+                "kind": {
+                  "anyOf": [
+                    {
+                      "const": "primary-documentation",
+                      "type": "string"
+                    },
+                    {
+                      "const": "legal-terms",
+                      "type": "string"
+                    },
+                    {
+                      "const": "service-status",
+                      "type": "string"
+                    },
+                    {
+                      "const": "market-calendar",
+                      "type": "string"
+                    },
+                    {
+                      "const": "regulatory-record",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "retrievedOn": {
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "type": "string"
+                },
+                "url": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "url",
+                "retrievedOn"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "id": {
+            "pattern": "^provider-[0-9]{4}$",
+            "type": "string"
+          },
+          "lastReviewedOn": {
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "type": "string"
+          },
+          "operatorName": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "serviceKinds": {
+            "items": {
+              "anyOf": [
+                {
+                  "const": "broker-execution",
+                  "type": "string"
+                },
+                {
+                  "const": "market-data",
+                  "type": "string"
+                },
+                {
+                  "const": "exchange-calendar",
+                  "type": "string"
+                }
+              ]
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "status": {
+            "anyOf": [
+              {
+                "const": "candidate",
+                "type": "string"
+              },
+              {
+                "const": "evaluating",
+                "type": "string"
+              },
+              {
+                "const": "approved",
+                "type": "string"
+              },
+              {
+                "const": "rejected",
+                "type": "string"
+              },
+              {
+                "const": "deferred",
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "operatorName",
+          "status",
+          "serviceKinds",
+          "environments",
+          "capabilities",
+          "evidence",
+          "lastReviewedOn"
+        ],
+        "type": "object"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "registryType": {
+      "const": "providers",
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1,
+      "type": "number"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "registryType",
+    "entries"
+  ],
+  "type": "object"
+}
