@@ -7,17 +7,17 @@
   ],
   "newEntryStatus": "candidate",
   "requiredEvidenceKinds": {
-    "providers": ["primary-documentation", "legal-terms"],
+    "providers": ["primary-documentation", "operator-terms"],
     "sources": ["primary-documentation"],
     "exchanges": ["primary-documentation", "market-calendar"]
   },
   "forbiddenUrlQueryKeys": ["token", "secret", "signature", "api_key", "apikey"],
   "prohibitedArtifactExtensions": [".bmp", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"],
   "requiredAttestations": [
-    "independent-primary-research",
-    "original-wording",
-    "project-assigned-identifiers",
-    "no-transferred-code-or-media",
+    "primary-evidence-attached",
+    "sequential-identifiers",
+    "candidate-status",
+    "decision-matrix-linked",
     "no-secrets"
   ]
 }

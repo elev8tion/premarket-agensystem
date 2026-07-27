@@ -1,74 +1,58 @@
-# Reference inspiration map
-
-## Separation statement
-
-The pre-market agent system and the external stock-trading reference toolchest are independent projects. They are not affiliated, integrated, endorsed, or jointly branded. The reference remains outside this repository and is not a dependency, fixture, generator input, runtime fallback, or source of approved providers.
-
-This repository uses only independently implemented software patterns. It does not incorporate the reference catalog's records, selection, ordering, descriptions, code, schemas, contribution text, identifiers, images, hashes, or branding.
+# Integration architecture map
 
 ## Capability map
 
-| Reference concept reviewed | Relevant need in this system | Independent target | Status |
-|---|---|---|---|
-| Typed catalog records | Machine-checkable integration facts | `packages/contracts/src/*-registry.ts` | Applied with project-native fields and IDs |
-| Validated local loading | Fail-closed configuration | `packages/contracts/src/validation.ts` and `scripts/validate-config.ts` | Applied |
-| Resource grouping and lookup | Separate broker, data, catalyst, and venue decisions | `config/registries/` and `config/decisions/integration-matrix.json` | Applied; registries intentionally empty |
-| API-resource categories | Provider discovery dimensions | Provider service kinds, environments, capabilities, hard gates | Applied as original operational criteria; no providers transferred |
-| News-resource categories | Separate official evidence from independent corroboration | `source-registry.ts` roles and operator-independence validation | Applied; no sources transferred |
-| Exchange references | Explicit venue, timezone, currency, session, calendar, and notice-source configuration | `exchange-registry.ts` | Applied; no exchanges transferred |
-| Contribution rules | Candidate intake, evidence requirements, duplicate controls, and human approval | `config/contribution-policy.json`, `CONTRIBUTING.md`, PR template, CI | Applied in original wording and code |
-| Asset manifests and hashes | Future immutable evidence and fixture integrity | Planned evidence/config hashing in the event store | Pattern retained for a later phase; source assets excluded |
-| Research/book taxonomies | Test vocabulary for momentum, risk, uncertainty, and operator bias | Future strategy, risk, and fault-injection fixtures | Inspiration only; no titles or catalog data transferred |
-| Brand presentation | No operational value | None | Excluded |
+| Need | Target | Status |
+|---|---|---|
+| Machine-checkable integration facts | `packages/contracts/src/*-registry.ts` | Applied |
+| Fail-closed configuration | `packages/contracts/src/validation.ts`, `scripts/validate-config.ts` | Applied |
+| Separate broker, data, catalyst, and venue decisions | `config/registries/`, `config/decisions/integration-matrix.json` | Applied |
+| Provider discovery dimensions | Service kinds, environments, capabilities, hard gates | Applied |
+| Official vs independent source roles | `source-registry.ts` | Applied |
+| Venue, timezone, session, calendar config | `exchange-registry.ts` | Applied |
+| Candidate intake and evidence requirements | `config/contribution-policy.json`, `CONTRIBUTING.md`, PR template, CI | Applied |
+| Future immutable evidence and fixture integrity | Event-store hashing | Later phase |
 
-## Identity boundary
+## Identity rules
 
 - Project records use neutral identifiers: `provider-NNNN`, `source-NNNN`, `exchange-NNNN`, `evidence-NNNN`, `decision-*`, and `criterion-*`.
-- External project names, module numbers, source lines, record order, commit IDs, and asset names are not runtime identifiers.
-- Real provider or exchange names may be added only after independent primary-source research and only when operationally necessary.
-- Third-party names are nominative references, not branding or endorsement.
 - Registry records contain no credentials, account identifiers, authenticated URLs, or secret-bearing query parameters.
 
-## What was applied now
+## What is in place
 
-1. A Node 22, pnpm, TypeScript, TypeBox, and Vitest foundation.
-2. Original provider, catalyst-source, exchange, decision-matrix, and contribution-policy contracts.
-3. Empty provider, source, and exchange registries to prevent unreviewed transfer or implicit endorsement.
-4. Five explicit paper-only owner decisions: broker, market data, official catalyst sources, independent corroboration, and primary exchange.
-5. Immutable hard-gate and scoring specifications that cannot be removed to bypass readiness.
-6. Evidence-backed selection validation, paper-capability checks, cross-reference checks, and operator-independence checks.
-7. Original contribution governance, clean-room attestations, generated JSON Schemas, deterministic CI validation, and adversarial tests.
-8. A readiness command that fails closed until all five owner decisions are independently researched, approved, and selected.
+1. Node 22, pnpm, TypeScript, TypeBox, and Vitest foundation.
+2. Provider, catalyst-source, exchange, decision-matrix, and contribution-policy contracts.
+3. Seeded candidate registries and five unresolved paper-only owner decisions.
+4. Immutable hard-gate and scoring specifications.
+5. Evidence-backed selection validation, paper-capability checks, cross-reference checks, and operator-independence checks.
+6. Contribution governance, generated JSON Schemas, deterministic CI validation, and tests.
+7. Readiness command that fails closed until all five owner decisions are approved and selected.
 
 ## Remaining roadmap
 
-### Gate A — Complete independent Phase 0 research
+### Gate A — Complete Phase 0 selections
 
-- Research candidate broker sandboxes from official operator documentation.
-- Research timestamped pre-market data and entitlement terms.
-- Research official issuer/regulatory/exchange publication sources.
-- Research independent corroboration sources and operator identity.
-- Select the primary exchange, IANA timezone, and authoritative calendar source.
-- Add every candidate with primary evidence and `candidate` status.
-- Review candidates, mark approved records, complete all hard gates and scores, and record owner rationale.
+- Approve candidates from official operator documentation.
+- Complete hard gates and scores.
+- Record owner rationale.
 - Require `pnpm readiness` to pass.
 
-### Gate B — Finish operational risk configuration
+### Gate B — Operational risk configuration
 
 Define maximum order notional, shares, symbol/gross exposure, concurrent positions, buying-power reserve, daily loss/drawdown, quote age, spread/slippage, liquidity, stop loss, hard flat deadline, late-fill policy, halt policy, extended-hours/TIF policy, tick policy, missing-07:00 policy, and country policy.
 
-### Gate C — Build the deterministic simulator slice
+### Gate C — Deterministic simulator
 
-Implement configuration snapshots, pure strategy calculations, exchange-aware scheduling, the state machine, SQLite WAL event store, transactional outbox, market/news/broker simulators, and all blueprint evals as executable tests.
+Implement configuration snapshots, pure strategy calculations, exchange-aware scheduling, the state machine, SQLite WAL event store, transactional outbox, market/news/broker simulators, and blueprint evals as tests.
 
-### Gate D — Prove safe reconciliation
+### Gate D — Reconciliation proof
 
-Inject timeout-after-acceptance, duplicate delivery, partial fills, cancellation races, stale data, halts, database failure, and process crashes. Demonstrate that every run converges to authoritative broker truth and never marks unknown exposure flat.
+Inject timeout-after-acceptance, duplicate delivery, partial fills, cancellation races, stale data, halts, database failure, and process crashes. Every run must converge to authoritative broker truth.
 
-### Gate E — Add supervisory surfaces
+### Gate E — Supervisory surfaces
 
-Only after the deterministic core passes: add bounded Pi agents, authenticated APIs, WebSocket projections, the operator UI, and the Pi TUI extension. Keep broker credentials and arbitrary broker HTTP outside Pi.
+Add bounded Pi agents, authenticated APIs, WebSocket projections, operator UI, and Pi TUI extension. Keep broker credentials and arbitrary broker HTTP outside Pi.
 
 ### Gate F — Paper and shadow operation
 
-Run historical replay, deterministic simulation, paper broker with live data, and multi-week shadow operation. Live mode remains hard-disabled until security, broker, legal/compliance, and risk-owner reviews approve a separately signed live configuration.
+Run historical replay, deterministic simulation, paper broker with live data, and multi-week shadow operation. Live mode remains hard-disabled until security, broker, and risk-owner reviews approve a signed live configuration.

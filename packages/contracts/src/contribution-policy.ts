@@ -2,18 +2,24 @@ import { Type, type Static } from "@sinclair/typebox";
 import { strictObject, uniqueArray } from "./common.js";
 
 export const AttestationSchema = Type.Union([
-  Type.Literal("independent-primary-research"), Type.Literal("original-wording"),
-  Type.Literal("project-assigned-identifiers"), Type.Literal("no-transferred-code-or-media"),
+  Type.Literal("primary-evidence-attached"),
+  Type.Literal("sequential-identifiers"),
+  Type.Literal("candidate-status"),
+  Type.Literal("decision-matrix-linked"),
   Type.Literal("no-secrets"),
 ]);
 const EvidenceKindSchema = Type.Union([
-  Type.Literal("primary-documentation"), Type.Literal("legal-terms"),
-  Type.Literal("service-status"), Type.Literal("market-calendar"), Type.Literal("regulatory-record"),
+  Type.Literal("primary-documentation"),
+  Type.Literal("operator-terms"),
+  Type.Literal("service-status"),
+  Type.Literal("market-calendar"),
+  Type.Literal("regulatory-record"),
 ]);
 export const ContributionPolicySchema = strictObject({
   schemaVersion: Type.Literal(1),
   registryFiles: Type.Tuple([
-    Type.Literal("config/registries/providers.json"), Type.Literal("config/registries/sources.json"),
+    Type.Literal("config/registries/providers.json"),
+    Type.Literal("config/registries/sources.json"),
     Type.Literal("config/registries/exchanges.json"),
   ]),
   newEntryStatus: Type.Literal("candidate"),

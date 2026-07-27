@@ -3,7 +3,7 @@ import { validateAddedEntries, validateContributionPolicy } from "../packages/co
 import { evidence, exchange, policy, provider, registries } from "./fixtures.js";
 
 const eligibleProvider = () => provider({
-  evidence: [evidence(), evidence("evidence-0002", "legal-terms")],
+  evidence: [evidence(), evidence("evidence-0002", "operator-terms")],
 });
 const codes = (issues: { code: string }[]) => issues.map((item) => item.code);
 

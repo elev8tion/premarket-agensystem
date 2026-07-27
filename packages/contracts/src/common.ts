@@ -16,7 +16,7 @@ export const strictObject = <T extends Record<string, TSchema>>(properties: T) =
 export const EvidenceSchema = strictObject({
   id: Type.String({ pattern: patterns.evidenceId }),
   kind: Type.Union([
-    Type.Literal("primary-documentation"), Type.Literal("legal-terms"),
+    Type.Literal("primary-documentation"), Type.Literal("operator-terms"),
     Type.Literal("service-status"), Type.Literal("market-calendar"),
     Type.Literal("regulatory-record"),
   ]),

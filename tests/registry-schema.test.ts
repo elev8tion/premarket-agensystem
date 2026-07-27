@@ -9,9 +9,9 @@ import { evidence, exchange, provider, registries, source } from "./fixtures.js"
 
 const emptyPolicy = {
   schemaVersion: 1, registryFiles: ["config/registries/providers.json", "config/registries/sources.json", "config/registries/exchanges.json"],
-  newEntryStatus: "candidate", requiredEvidenceKinds: { providers: ["primary-documentation", "legal-terms"], sources: ["primary-documentation"], exchanges: ["primary-documentation", "market-calendar"] },
+  newEntryStatus: "candidate", requiredEvidenceKinds: { providers: ["primary-documentation", "operator-terms"], sources: ["primary-documentation"], exchanges: ["primary-documentation", "market-calendar"] },
   forbiddenUrlQueryKeys: ["token", "secret", "signature", "api_key", "apikey"],
-  prohibitedArtifactExtensions: [".png"], requiredAttestations: ["independent-primary-research", "original-wording", "project-assigned-identifiers", "no-transferred-code-or-media", "no-secrets"],
+  prohibitedArtifactExtensions: [".png"], requiredAttestations: ["primary-evidence-attached", "sequential-identifiers", "candidate-status", "decision-matrix-linked", "no-secrets"],
 };
 const unresolved = { schemaVersion: 1, operatingMode: "paper-only", scoringScale: { minimum: 0, maximum: 5 }, criteria: [], decisions: [] };
 

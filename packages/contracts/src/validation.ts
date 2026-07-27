@@ -169,12 +169,12 @@ export function validateContributionPolicy(value: unknown): ValidationIssue[] {
   const issues = structural(ContributionPolicySchema, value);
   if (issues.length) return sortIssues(issues);
   const policy = value as ContributionPolicy;
-  const requiredAttestations = new Set(["independent-primary-research", "original-wording", "project-assigned-identifiers", "no-transferred-code-or-media", "no-secrets"]);
+  const requiredAttestations = new Set(["primary-evidence-attached", "sequential-identifiers", "candidate-status", "decision-matrix-linked", "no-secrets"]);
   for (const attestation of policy.requiredAttestations) requiredAttestations.delete(attestation);
   if (requiredAttestations.size) issues.push(issue("policy.attestations.missing", "/requiredAttestations", `Missing required attestations: ${[...requiredAttestations].sort(compareStrings).join(", ")}.`));
 
   const evidenceBaseline = {
-    providers: ["primary-documentation", "legal-terms"],
+    providers: ["primary-documentation", "operator-terms"],
     sources: ["primary-documentation"],
     exchanges: ["primary-documentation", "market-calendar"],
   } as const;

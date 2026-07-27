@@ -48,19 +48,19 @@
       "items": {
         "anyOf": [
           {
-            "const": "independent-primary-research",
+            "const": "primary-evidence-attached",
             "type": "string"
           },
           {
-            "const": "original-wording",
+            "const": "sequential-identifiers",
             "type": "string"
           },
           {
-            "const": "project-assigned-identifiers",
+            "const": "candidate-status",
             "type": "string"
           },
           {
-            "const": "no-transferred-code-or-media",
+            "const": "decision-matrix-linked",
             "type": "string"
           },
           {
@@ -85,7 +85,7 @@
                 "type": "string"
               },
               {
-                "const": "legal-terms",
+                "const": "operator-terms",
                 "type": "string"
               },
               {
@@ -114,7 +114,7 @@
                 "type": "string"
               },
               {
-                "const": "legal-terms",
+                "const": "operator-terms",
                 "type": "string"
               },
               {
@@ -143,7 +143,7 @@
                 "type": "string"
               },
               {
-                "const": "legal-terms",
+                "const": "operator-terms",
                 "type": "string"
               },
               {

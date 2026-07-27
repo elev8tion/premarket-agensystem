@@ -754,7 +754,7 @@ Live gate requires:
 - successful restart/reconciliation drills
 - security review
 - broker integration review
-- legal/compliance review
+- operational and risk-owner review
 - explicit risk-owner approval
 - signed live configuration
 

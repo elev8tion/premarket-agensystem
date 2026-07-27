@@ -7,12 +7,22 @@
       "displayName": "SEC EDGAR Public Filings",
       "operatorName": "U.S. Securities and Exchange Commission",
       "status": "candidate",
-      "roles": ["official-regulatory-filing"],
-      "canonicalHosts": ["www.sec.gov", "data.sec.gov"],
-      "accessModes": ["api", "web"],
+      "roles": [
+        "official-regulatory-filing"
+      ],
+      "canonicalHosts": [
+        "www.sec.gov",
+        "data.sec.gov"
+      ],
+      "accessModes": [
+        "api",
+        "web"
+      ],
       "coverage": {
         "kind": "countries",
-        "countryCodes": ["US"]
+        "countryCodes": [
+          "US"
+        ]
       },
       "evidence": [
         {
@@ -35,12 +45,20 @@
       "displayName": "Nasdaq Trader Market Notices and Calendar",
       "operatorName": "The Nasdaq Stock Market LLC",
       "status": "candidate",
-      "roles": ["official-exchange-notice"],
-      "canonicalHosts": ["www.nasdaqtrader.com"],
-      "accessModes": ["web"],
+      "roles": [
+        "official-exchange-notice"
+      ],
+      "canonicalHosts": [
+        "www.nasdaqtrader.com"
+      ],
+      "accessModes": [
+        "web"
+      ],
       "coverage": {
         "kind": "countries",
-        "countryCodes": ["US"]
+        "countryCodes": [
+          "US"
+        ]
       },
       "evidence": [
         {
@@ -63,12 +81,20 @@
       "displayName": "NYSE Holidays and Trading Hours",
       "operatorName": "New York Stock Exchange LLC",
       "status": "candidate",
-      "roles": ["official-exchange-notice"],
-      "canonicalHosts": ["www.nyse.com"],
-      "accessModes": ["web"],
+      "roles": [
+        "official-exchange-notice"
+      ],
+      "canonicalHosts": [
+        "www.nyse.com"
+      ],
+      "accessModes": [
+        "web"
+      ],
       "coverage": {
         "kind": "countries",
-        "countryCodes": ["US"]
+        "countryCodes": [
+          "US"
+        ]
       },
       "evidence": [
         {
@@ -91,9 +117,17 @@
       "displayName": "Benzinga News and Press Releases API",
       "operatorName": "Accretive Capital LLC d/b/a Benzinga",
       "status": "candidate",
-      "roles": ["independent-corroboration"],
-      "canonicalHosts": ["www.benzinga.com", "docs.benzinga.com", "api.benzinga.com"],
-      "accessModes": ["api"],
+      "roles": [
+        "independent-corroboration"
+      ],
+      "canonicalHosts": [
+        "www.benzinga.com",
+        "docs.benzinga.com",
+        "api.benzinga.com"
+      ],
+      "accessModes": [
+        "api"
+      ],
       "coverage": {
         "kind": "global",
         "countryCodes": []
@@ -113,7 +147,7 @@
         },
         {
           "id": "evidence-0003",
-          "kind": "legal-terms",
+          "kind": "operator-terms",
           "url": "https://www.benzinga.com/terms-and-conditions",
           "retrievedOn": "2026-07-27"
         }

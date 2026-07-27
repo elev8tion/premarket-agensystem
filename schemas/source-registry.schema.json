@@ -108,7 +108,7 @@
                       "type": "string"
                     },
                     {
-                      "const": "legal-terms",
+                      "const": "operator-terms",
                       "type": "string"
                     },
                     {

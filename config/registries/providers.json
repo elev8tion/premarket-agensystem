@@ -7,56 +7,103 @@
       "displayName": "Alpaca Trading and Market Data API",
       "operatorName": "Alpaca Securities LLC",
       "status": "candidate",
-      "serviceKinds": ["broker-execution", "market-data"],
-      "environments": ["paper", "live"],
+      "serviceKinds": [
+        "broker-execution",
+        "market-data"
+      ],
+      "environments": [
+        "paper",
+        "live"
+      ],
       "capabilities": [
         {
           "code": "paper-orders",
           "availability": "available",
-          "environments": ["paper"],
-          "evidenceIds": ["evidence-0001"]
+          "environments": [
+            "paper"
+          ],
+          "evidenceIds": [
+            "evidence-0001"
+          ]
         },
         {
           "code": "client-order-id",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0002"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0002"
+          ]
         },
         {
           "code": "order-reconciliation",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0002", "evidence-0003"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0002",
+            "evidence-0003"
+          ]
         },
         {
           "code": "partial-fill-events",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0003"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0003"
+          ]
         },
         {
           "code": "extended-hours-orders",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0001", "evidence-0002"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0001",
+            "evidence-0002"
+          ]
         },
         {
           "code": "real-time-quotes",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0004"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0004"
+          ]
         },
         {
           "code": "quote-timestamps",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0004"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0004"
+          ]
         },
         {
           "code": "historical-daily-bars",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0005"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0005"
+          ]
         }
       ],
       "evidence": [
@@ -92,7 +139,7 @@
         },
         {
           "id": "evidence-0006",
-          "kind": "legal-terms",
+          "kind": "operator-terms",
           "url": "https://files.alpaca.markets/disclosures/library/TermsAndConditions.pdf",
           "retrievedOn": "2026-07-27"
         }
@@ -104,50 +151,91 @@
       "displayName": "Massive Stocks Market Data API",
       "operatorName": "Massive.com, Inc.",
       "status": "candidate",
-      "serviceKinds": ["market-data", "exchange-calendar"],
-      "environments": ["paper", "live"],
+      "serviceKinds": [
+        "market-data",
+        "exchange-calendar"
+      ],
+      "environments": [
+        "paper",
+        "live"
+      ],
       "capabilities": [
         {
           "code": "real-time-quotes",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0001"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0001"
+          ]
         },
         {
           "code": "quote-timestamps",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0001"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0001"
+          ]
         },
         {
           "code": "top-movers",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0002"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0002"
+          ]
         },
         {
           "code": "historical-daily-bars",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0003"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0003"
+          ]
         },
         {
           "code": "exchange-calendar",
           "availability": "available",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0004"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0004"
+          ]
         },
         {
           "code": "holidays",
           "availability": "unknown",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0004"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0004"
+          ]
         },
         {
           "code": "early-closes",
           "availability": "unknown",
-          "environments": ["paper", "live"],
-          "evidenceIds": ["evidence-0004"]
+          "environments": [
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0004"
+          ]
         }
       ],
       "evidence": [
@@ -177,7 +265,7 @@
         },
         {
           "id": "evidence-0005",
-          "kind": "legal-terms",
+          "kind": "operator-terms",
           "url": "https://massive.com/legal/market-data-terms-of-service",
           "retrievedOn": "2026-07-27"
         }
@@ -189,50 +277,97 @@
       "displayName": "Tradier Brokerage API",
       "operatorName": "Tradier Brokerage Inc.",
       "status": "candidate",
-      "serviceKinds": ["broker-execution", "market-data"],
-      "environments": ["sandbox", "paper", "live"],
+      "serviceKinds": [
+        "broker-execution",
+        "market-data"
+      ],
+      "environments": [
+        "sandbox",
+        "paper",
+        "live"
+      ],
       "capabilities": [
         {
           "code": "paper-orders",
           "availability": "available",
-          "environments": ["sandbox", "paper"],
-          "evidenceIds": ["evidence-0001"]
+          "environments": [
+            "sandbox",
+            "paper"
+          ],
+          "evidenceIds": [
+            "evidence-0001"
+          ]
         },
         {
           "code": "client-order-id",
           "availability": "unknown",
-          "environments": ["sandbox", "paper", "live"],
-          "evidenceIds": ["evidence-0002"]
+          "environments": [
+            "sandbox",
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0002"
+          ]
         },
         {
           "code": "order-reconciliation",
           "availability": "unknown",
-          "environments": ["sandbox", "paper", "live"],
-          "evidenceIds": ["evidence-0002"]
+          "environments": [
+            "sandbox",
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0002"
+          ]
         },
         {
           "code": "partial-fill-events",
           "availability": "unknown",
-          "environments": ["sandbox", "paper", "live"],
-          "evidenceIds": ["evidence-0002"]
+          "environments": [
+            "sandbox",
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0002"
+          ]
         },
         {
           "code": "extended-hours-orders",
           "availability": "available",
-          "environments": ["sandbox", "paper", "live"],
-          "evidenceIds": ["evidence-0002"]
+          "environments": [
+            "sandbox",
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0002"
+          ]
         },
         {
           "code": "real-time-quotes",
           "availability": "unavailable",
-          "environments": ["sandbox", "paper"],
-          "evidenceIds": ["evidence-0001"]
+          "environments": [
+            "sandbox",
+            "paper"
+          ],
+          "evidenceIds": [
+            "evidence-0001"
+          ]
         },
         {
           "code": "quote-timestamps",
           "availability": "available",
-          "environments": ["sandbox", "paper", "live"],
-          "evidenceIds": ["evidence-0001"]
+          "environments": [
+            "sandbox",
+            "paper",
+            "live"
+          ],
+          "evidenceIds": [
+            "evidence-0001"
+          ]
         }
       ],
       "evidence": [
@@ -256,7 +391,7 @@
         },
         {
           "id": "evidence-0004",
-          "kind": "legal-terms",
+          "kind": "operator-terms",
           "url": "https://tradier.com/legal",
           "retrievedOn": "2026-07-27"
         }

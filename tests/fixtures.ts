@@ -9,7 +9,7 @@ import type {
 import matrixDocument from "../config/decisions/integration-matrix.json" with { type: "json" };
 import policyDocument from "../config/contribution-policy.json" with { type: "json" };
 
-export const evidence = (id = "evidence-0001", kind: "primary-documentation" | "legal-terms" | "market-calendar" = "primary-documentation") => ({
+export const evidence = (id = "evidence-0001", kind: "primary-documentation" | "operator-terms" | "market-calendar" = "primary-documentation") => ({
   id, kind, url: `https://docs.example.test/${id}`, retrievedOn: "2025-01-15",
 });
 

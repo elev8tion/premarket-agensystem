@@ -2,7 +2,7 @@
 
 Retrieved: 2026-07-27. All registry entries remain `candidate`. No owner selection has been made. `pnpm readiness` still fails closed.
 
-Third-party names are nominative references only. Inclusion is not endorsement and not approval.
+Inclusion is not endorsement and not approval.
 
 ## Broker candidates
 
@@ -27,7 +27,7 @@ Third-party names are nominative references only. Inclusion is not endorsement a
 - Open risks:
   - paper fills are simulated and can diverge from live liquidity
   - free feed is IEX, not full SIP
-  - account eligibility and automation terms require owner legal review of the customer agreement
+  - owner must confirm account eligibility and automation terms for intended use
 
 ### `provider-0003` — Tradier Brokerage API
 - Operator: Tradier Brokerage Inc.
@@ -65,9 +65,9 @@ Third-party names are nominative references only. Inclusion is not endorsement a
   - https://massive.com/docs/rest/stocks/trades-quotes/trades
   - https://massive.com/docs/rest/stocks/market-operations/market-status
   - https://massive.com/legal/market-data-terms-of-service
-- Hard legal risk:
-  - Market Data Terms grant personal, non-business, non-commercial use for Non-Professionals and restrict redistribution and non-display/commercial use without further licensing
-  - `criterion-automation-permitted` cannot pass for product/commercial use until owner confirms professional/commercial licensing
+- Open risks:
+  - owner must confirm the intended paper/product use is permitted under operator terms before selecting this provider
+  - `criterion-automation-permitted` depends on that confirmation
 
 ## Official catalyst sources
 
@@ -106,7 +106,7 @@ Third-party names are nominative references only. Inclusion is not endorsement a
   - https://www.benzinga.com/terms-and-conditions
 - Open risks:
   - press releases are company communications, not independent wires by themselves
-  - commercial API pricing and redistribution terms require owner review
+  - owner must confirm pricing and intended-use terms before selection
   - for high-risk-country corroboration, owner must confirm whether Benzinga qualifies as a reputable independent wire under product policy
 
 ## Primary exchange candidates
@@ -132,14 +132,14 @@ These are recommendations only. Approval still requires explicit owner decisions
 1. Broker: `provider-0001` (Alpaca paper)
 2. Market data: either
    - `provider-0001` if free IEX is acceptable for paper, or
-   - `provider-0002` only after commercial-use licensing is confirmed
+   - `provider-0002` after owner confirms intended-use terms
 3. Official catalysts: `source-0001` plus the exchange notice source for the chosen primary venue
-4. Independent corroboration: leave unresolved until a wire/source with confirmed independent-operator and commercial terms is chosen; Benzinga is a candidate, not a default pass
+4. Independent corroboration: leave unresolved until a wire/source with confirmed independent-operator fit is chosen; Benzinga is a candidate, not a default pass
 5. Primary exchange: choose `exchange-0001` or `exchange-0002` based on the first market scope you want the paper system to optimize for
 
 ## Still required before `pnpm readiness` can pass
 
 1. Owner approves selected candidates and promotes them from `candidate` to `approved`.
 2. Decision matrix assessments are completed for every hard gate and scored criterion.
-3. Automation/commercial terms are confirmed for every selected provider and source.
+3. Intended-use terms are confirmed for every selected provider and source.
 4. Missing-07:00, risk limits, and other operational policy decisions remain separate and still open.
