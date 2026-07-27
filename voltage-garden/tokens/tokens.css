@@ -1,0 +1,128 @@
+/* ── Voltage Garden design tokens — framework-agnostic CSS custom properties ──
+   Drop this file into any web project (plain CSS, React, Vue, Svelte, Rails,
+   Django templates — anything that renders HTML). Pair with DESIGN_SYSTEM.md. */
+
+:root {
+  /* Background */
+  --vg-void: #0A0A0A;
+
+  /* Surfaces (bone-white alpha over void) */
+  --vg-surface: rgba(233, 236, 224, 0.03);
+  --vg-surface-hover: rgba(233, 236, 224, 0.05);
+  --vg-surface-raised: rgba(233, 236, 224, 0.06);
+
+  /* Borders */
+  --vg-border: rgba(233, 236, 224, 0.08);
+  --vg-border-hover: rgba(233, 236, 224, 0.12);
+  --vg-border-strong: rgba(233, 236, 224, 0.18);
+
+  /* Accent — acid lime */
+  --vg-accent: #9DD522;
+  --vg-accent-hover: #8BC01E;
+  --vg-accent-bright: #D3ED2F;
+  --vg-accent-dark: #699520;
+  --vg-accent-muted: rgba(157, 213, 34, 0.12);
+  --vg-accent-glow: rgba(157, 213, 34, 0.25);
+
+  /* Earth support palette */
+  --vg-olive-dark: #354A21;
+  --vg-olive-moss: #4B5F2C;
+  --vg-olive-gray: #5A6656;
+  --vg-teal-gunmetal: #364948;
+
+  /* Text (bone white + alpha steps) */
+  --vg-text-primary: #E9ECE0;
+  --vg-text-secondary: rgba(233, 236, 224, 0.65);
+  --vg-text-tertiary: rgba(233, 236, 224, 0.35);
+  --vg-text-muted: rgba(233, 236, 224, 0.20);
+
+  /* Status */
+  --vg-success: #22C55E;
+  --vg-warning: #F59E0B;
+  --vg-danger: #EF4444;
+
+  /* Typography */
+  --vg-font-display: "Clash Display", sans-serif;
+  --vg-font-body: "Satoshi", sans-serif;
+  --vg-font-mono: "JetBrains Mono", monospace;
+
+  /* Radii */
+  --vg-radius-card: 20px;
+  --vg-radius-btn: 12px;
+  --vg-radius-pill: 9999px;
+
+  /* Blur */
+  --vg-blur-sm: 4px;
+  --vg-blur-md: 8px;
+  --vg-blur-glass: 32px;
+
+  /* Motion */
+  --vg-ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --vg-duration-fast: 200ms;
+  --vg-duration-base: 300ms;
+  --vg-duration-card: 400ms;
+  --vg-duration-entrance: 700ms;
+  --vg-stagger: 50ms;
+
+  /* Shadows / glows */
+  --vg-shadow-accent-btn: 0 2px 12px rgba(157, 213, 34, 0.25);
+  --vg-glow-busy: 0 0 0 1px rgba(157, 213, 34, 0.12), 0 0 24px rgba(157, 213, 34, 0.12);
+  --vg-glow-error: 0 0 0 1px rgba(239, 68, 68, 0.15), 0 0 24px rgba(239, 68, 68, 0.12);
+}
+
+/* Base treatment expected by the system */
+body {
+  background: var(--vg-void);
+  color: var(--vg-text-primary);
+  font-family: var(--vg-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Thin, quiet scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.08); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* Full-screen film-grain overlay (mount once, above background, below UI) */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* Entrance motion */
+@keyframes vg-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes vg-slide-up {
+  from { opacity: 0; transform: translateY(20px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.vg-fade-up { opacity: 0; animation: vg-fade-up var(--vg-duration-entrance) var(--vg-ease-out) forwards; }
+.vg-slide-up { animation: vg-slide-up var(--vg-duration-card) var(--vg-ease-out); }
+.vg-fade-up.d2 { animation-delay: 0.05s; }
+.vg-fade-up.d3 { animation-delay: 0.10s; }
+.vg-fade-up.d4 { animation-delay: 0.15s; }
+.vg-fade-up.d5 { animation-delay: 0.20s; }
+.vg-fade-up.d6 { animation-delay: 0.25s; }
+.vg-fade-up.d7 { animation-delay: 0.30s; }
+.vg-fade-up.d8 { animation-delay: 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .vg-fade-up, .vg-slide-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
