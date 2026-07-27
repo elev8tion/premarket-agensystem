@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "schemas:write": "tsx scripts/generate-schemas.ts",
     "schemas:check": "tsx scripts/generate-schemas.ts --check",
@@ -13,6 +15,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "shortlist": "tsx scripts/shortlist.ts",
+    "capture": "tsx scripts/capture-research.ts",
+    "capture:plan": "tsx scripts/capture-research.ts -- --plan-only",
     "verify": "pnpm schemas:check && pnpm typecheck && pnpm validate && pnpm test"
   },
   "dependencies": {
@@ -20,6 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.15.30",
+    "playwright": "^1.62.0",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3",
     "vitest": "^3.2.3"

@@ -2,3 +2,6 @@
 .pi-subagents/
 node_modules/
 coverage/
+
+# generated research sessions
+fixtures/browser-research/session-*.json
