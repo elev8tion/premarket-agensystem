@@ -41,16 +41,16 @@
     "retryOnce": true,
     "pageTemplates": [
       {
-        "id": "stockanalysis-symbol",
-        "enabled": false,
-        "urlTemplate": "https://stockanalysis.com/stocks/{symbol}/",
-        "notes": "Enable after site-specific enrichment parser is validated"
+        "id": "finviz-quote",
+        "enabled": true,
+        "urlTemplate": "https://finviz.com/quote.ashx?t={symbol}",
+        "notes": "Volume, Avg Volume (3m), price via site-enrich parser"
       },
       {
         "id": "yahoo-quote",
-        "enabled": false,
+        "enabled": true,
         "urlTemplate": "https://finance.yahoo.com/quote/{symbol}/",
-        "notes": "ADV and news; needs dedicated parser"
+        "notes": "Volume, Avg Volume, news headlines via site-enrich parser"
       }
     ]
   },

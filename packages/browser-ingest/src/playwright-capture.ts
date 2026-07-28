@@ -1,6 +1,8 @@
 import { chromium, type Page } from "playwright";
 import { buildResearchPacket } from "./build-packet.js";
 import { parseGainersHtmlTable } from "./parse-gainers-html.js";
+import { parseStockAnalysisGainersHtml } from "./adapters/parse-stockanalysis-gainers.js";
+import { mergeEnrichments } from "./enrich.js";
 import type { BrowserResearchPacket } from "./types.js";
 
 export type CaptureOptions = {
@@ -17,28 +19,63 @@ export type CaptureOptions = {
 
 /**
  * Live browser capture of a public gainers table into BrowserResearchPacket.
- * Candidate enrichment fields (ADV, country, 07:00 baseline, catalysts) remain
- * for a follow-up agent pass or manual fill — this step gets the ranked list.
+ * StockAnalysis pages also pull Pre. Volume into candidate enrichments when present.
  */
 export async function captureGainersPacket(options: CaptureOptions): Promise<BrowserResearchPacket> {
   const browser = await chromium.launch({ headless: options.headless ?? true });
   try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({
+      userAgent:
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    });
     page.setDefaultTimeout(options.timeoutMs ?? 45_000);
     await page.goto(options.gainersUrl, { waitUntil: "domcontentloaded" });
+    // allow JS tables to paint
+    try {
+      await page.locator("table tbody tr").first().waitFor({ state: "visible", timeout: 15_000 });
+    } catch {
+      // continue; parser will fail clearly if empty
+    }
     const html = await extractTableHtml(page, options.tableSelector);
     const observedAt = new Date().toISOString();
+    const limit = options.topN ?? 20;
+
+    if (/stockanalysis\.com/i.test(options.gainersUrl)) {
+      try {
+        const parsed = parseStockAnalysisGainersHtml(html, {
+          source: options.gainersUrl,
+          observedAt,
+          limit,
+        });
+        let packet = buildResearchPacket({
+          sessionLocalDate: options.sessionLocalDate,
+          timezone: options.timezone ?? "America/New_York",
+          sourceNotes: [
+            `Captured via Playwright from ${options.gainersUrl}`,
+            "StockAnalysis premarket table (includes pre volume when present)",
+          ],
+          gainers: parsed.gainers,
+          enrichments: parsed.enrichments,
+          capturedAt: observedAt,
+        });
+        packet = mergeEnrichments(packet, parsed.enrichments);
+        return packet;
+      } catch {
+        // fall through to generic parser
+      }
+    }
+
     const parsed = parseGainersHtmlTable(html, {
       source: options.gainersUrl,
       observedAt,
-      limit: options.topN ?? 20,
+      limit,
     });
     return buildResearchPacket({
       sessionLocalDate: options.sessionLocalDate,
       timezone: options.timezone ?? "America/New_York",
       sourceNotes: [
         `Captured via Playwright from ${options.gainersUrl}`,
-        "Volume/country/catalyst/07:00 fields need enrichment pass before full qualification",
+        "Run enrichment (Finviz/Yahoo auto) for volume/country/catalysts/07:00",
       ],
       gainers: parsed.rows,
       capturedAt: observedAt,

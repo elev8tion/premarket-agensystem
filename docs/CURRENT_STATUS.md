@@ -25,12 +25,25 @@ Path: **manual pre-market shortlist desk** (human places trades)
 - data: **browser-research**  
 - no broker auto-trading  
 
+## Live enrichment (hard gap addressed)
+
+Auto site enrichment is **on** for incomplete symbols:
+
+| Source | Fields |
+|---|---|
+| **Finviz quote** | Volume, Avg Volume (~3m), Price, country when present, news links |
+| **Yahoo quote** | Volume, Avg Volume, price, news headlines |
+| **StockAnalysis gainers table** | Symbol, % change, premkt price, **Pre. Volume** |
+| **Session tracker** | Peak from last prints; 07:00 baseline when first cycle is 07:00–07:20 ET |
+
+`pnpm enrich -- --auto` and `pnpm session` both use this path.
+
 ## Still limited
 
-1. Live site DOM can change — fixture mode always works offline.  
-2. Full auto-enrichment of volume / country / 07:00 / catalysts from live pages is only partial (templates disabled until parsers are validated).  
-3. Session loop end is time-based (after entry window), not full position journal.  
-4. Exit/decay is calculated in strategy; no push notifications yet.  
+1. Live site DOM can change — fixtures cover parsers offline.  
+2. True official catalysts still need issuer/filing/exchange pages; news headlines are `other` until classified.  
+3. 07:00 baseline is best-effort (near-open capture or Prev Close note), not an exchange “07:00 print” API.  
+4. Session loop end is time-based; no full position journal / push alerts yet.  
 
 ## Verify
 

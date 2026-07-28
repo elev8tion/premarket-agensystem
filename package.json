@@ -1,0 +1,38 @@
+{
+  "name": "premarket-agensystem",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "schemas:write": "tsx scripts/generate-schemas.ts",
+    "schemas:check": "tsx scripts/generate-schemas.ts --check",
+    "validate": "tsx scripts/validate-config.ts",
+    "readiness": "tsx scripts/validate-config.ts --require-resolved",
+    "validate:contribution": "tsx scripts/validate-config.ts --contribution",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "shortlist": "tsx scripts/shortlist.ts",
+    "shortlist:html": "tsx scripts/render-shortlist-html.ts",
+    "capture": "tsx scripts/capture-research.ts",
+    "capture:plan": "tsx scripts/capture-research.ts -- --plan-only",
+    "enrich": "tsx scripts/enrich-research.ts",
+    "enrich:plan": "tsx scripts/enrich-research.ts -- --plan-only",
+    "session": "tsx scripts/session.ts",
+    "session:once": "tsx scripts/session.ts -- --once --fixture --now 09:10",
+    "verify": "pnpm schemas:check && pnpm typecheck && pnpm validate && pnpm test"
+  },
+  "dependencies": {
+    "@sinclair/typebox": "^0.34.41"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "playwright": "^1.62.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.3"
+  },
+  "packageManager": "pnpm@11.0.8"
+}

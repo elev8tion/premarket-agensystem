@@ -22,10 +22,12 @@ Live capture (default source: StockAnalysis premarket gainers):
 # One cycle against default live URL (needs market hours / page available)
 pnpm session -- --once --now 09:10
 
-# Or capture only, then enrich by hand / pages, then shortlist
+# Capture + auto enrich (Finviz volume/ADV + Yahoo volume/news), then shortlist
 pnpm capture -- --out fixtures/browser-research/session-$(date +%F).json
+pnpm enrich -- --packet fixtures/browser-research/session-$(date +%F).json --auto
 pnpm enrich -- --packet fixtures/browser-research/session-$(date +%F).json --plan-only
-pnpm enrich -- --packet fixtures/browser-research/session-$(date +%F).json --from enrichments.json
+# Optional: merge hand research for official catalysts / 07:00 print
+# pnpm enrich -- --packet ... --from enrichments.json
 pnpm shortlist -- --packet fixtures/browser-research/session-$(date +%F).json --now 09:10
 pnpm shortlist:html -- --packet fixtures/browser-research/session-$(date +%F).json --now 09:10
 ```
@@ -44,7 +46,7 @@ pnpm session
 | `pnpm capture` | Gainers list via default source (or `--url` / `--fixture`) |
 | `pnpm enrich -- --plan-only` | Missing volume / country / 07:00 / peak / catalysts |
 | `pnpm enrich -- --from file.json` | Merge research JSON |
-| `pnpm enrich -- --auto` | Best-effort pipeline (templates if enabled) |
+| `pnpm enrich -- --auto` | Finviz + Yahoo site parsers + gap report |
 | `pnpm shortlist` | Text action list |
 | `pnpm shortlist:html` | Browser view |
 

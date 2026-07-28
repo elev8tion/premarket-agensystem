@@ -15,6 +15,7 @@ export type SessionRunnerDeps = {
     packet: BrowserResearchPacket,
     sources: BrowserSourcesConfig,
     headless?: boolean,
+    localHHmm?: string,
   ) => Promise<{ packet: BrowserResearchPacket; gaps: EnrichmentGap[]; notes: string[] }>;
   shortlist: typeof buildShortlist;
   renderHtml: typeof renderShortlistHtml;
@@ -55,8 +56,13 @@ export type SessionCycleResult = {
 function defaultDeps(): SessionRunnerDeps {
   return {
     capture: captureDefaultGainers,
-    enrich: async (packet, sources, headless) =>
-      runEnrichmentPipeline(packet, { sources, headless: headless ?? true }),
+    enrich: async (packet, sources, headless, localHHmm) =>
+      runEnrichmentPipeline(packet, {
+        sources,
+        headless: headless ?? true,
+        autoSites: true,
+        ...(localHHmm !== undefined ? { localHHmm } : {}),
+      }),
     shortlist: buildShortlist,
     renderHtml: renderShortlistHtml,
     now: () => new Date(),
@@ -145,7 +151,7 @@ export async function runSessionCycle(
 
   let gaps: EnrichmentGap[] = [];
   if (!options.skipEnrich && (options.enrichAuto ?? true)) {
-    const enriched = await deps.enrich(packet, sources, !(options.headed ?? false));
+    const enriched = await deps.enrich(packet, sources, !(options.headed ?? false), localTimeHHmm);
     packet = enriched.packet;
     gaps = enriched.gaps;
   } else {
