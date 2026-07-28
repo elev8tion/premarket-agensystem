@@ -5,3 +5,8 @@ coverage/
 
 # generated research sessions
 fixtures/browser-research/session-*.json
+
+# session runner artifacts
+fixtures/browser-research/sessions/**
+!fixtures/browser-research/sessions/.gitkeep
+fixtures/browser-research/shortlist-demo.html

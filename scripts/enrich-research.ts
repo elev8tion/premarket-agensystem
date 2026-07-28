@@ -7,7 +7,9 @@ import {
   assessEnrichmentGaps,
   captureSymbolEnrichments,
   formatEnrichmentPlan,
+  loadBrowserSourcesConfig,
   mergeEnrichments,
+  runEnrichmentPipeline,
   type SymbolPageTarget,
 } from "../packages/browser-ingest/src/index.js";
 
@@ -18,6 +20,7 @@ function parseArgs(argv: string[]) {
   let out: string | undefined;
   let planOnly = false;
   let headed = false;
+  let auto = false;
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--packet") packet = argv[++i];
@@ -26,15 +29,17 @@ function parseArgs(argv: string[]) {
     else if (arg === "--out") out = argv[++i];
     else if (arg === "--plan-only") planOnly = true;
     else if (arg === "--headed") headed = true;
+    else if (arg === "--auto") auto = true;
     else if (arg === "--help" || arg === "-h") {
       console.log(`Usage:
   pnpm enrich -- --packet <session.json> --plan-only
-  pnpm enrich -- --packet <session.json> --from <enrichments.json> [--out path]
-  pnpm enrich -- --packet <session.json> --pages <symbol-pages.json> [--out path] [--headed]`);
+  pnpm enrich -- --packet <session.json> --from <enrichments.json>
+  pnpm enrich -- --packet <session.json> --pages <symbol-pages.json>
+  pnpm enrich -- --packet <session.json> --auto`);
       process.exit(0);
     }
   }
-  return { packet, from, pages, out, planOnly, headed };
+  return { packet, from, pages, out, planOnly, headed, auto };
 }
 
 async function main() {
@@ -50,8 +55,29 @@ async function main() {
   if (args.planOnly) {
     console.log(formatEnrichmentPlan(packet));
     const gaps = assessEnrichmentGaps(packet);
-    const ready = gaps.filter((g) => g.readyForEntryMath).length;
-    console.log(`\nReady for full shortlist math: ${ready}/${gaps.length}`);
+    console.log(`\nReady for full shortlist math: ${gaps.filter((g) => g.readyForEntryMath).length}/${gaps.length}`);
+    return;
+  }
+
+  if (args.auto) {
+    const sources = await loadBrowserSourcesConfig();
+    const external = args.from
+      ? assertEnrichments(JSON.parse(await readFile(resolve(process.cwd(), args.from), "utf8")))
+      : [];
+    const pageTargets = args.pages
+      ? JSON.parse(await readFile(resolve(process.cwd(), args.pages), "utf8")) as SymbolPageTarget[]
+      : [];
+    const result = await runEnrichmentPipeline(packet, {
+      sources,
+      headless: !args.headed,
+      ...(external.length ? { externalEnrichments: external } : {}),
+      ...(Array.isArray(pageTargets) && pageTargets.length ? { pageTargets } : {}),
+    });
+    const outPath = resolve(process.cwd(), args.out ?? args.packet);
+    await writeFile(outPath, `${JSON.stringify(result.packet, null, 2)}\n`);
+    console.log(`Wrote ${args.out ?? args.packet}`);
+    for (const note of result.notes) console.log(`- ${note}`);
+    console.log(`Ready: ${result.gaps.filter((g) => g.readyForEntryMath).length}/${result.gaps.length}`);
     return;
   }
 
@@ -66,7 +92,7 @@ async function main() {
     enrichments = [...enrichments, ...scraped];
   }
   if (enrichments.length === 0) {
-    console.error("Provide --from enrichments.json and/or --pages symbol-pages.json (or use --plan-only)");
+    console.error("Provide --from, --pages, --auto, or --plan-only");
     process.exitCode = 2;
     return;
   }
@@ -75,13 +101,9 @@ async function main() {
   const outPath = resolve(process.cwd(), args.out ?? args.packet);
   await writeFile(outPath, `${JSON.stringify(merged, null, 2)}\n`);
   const gaps = assessEnrichmentGaps(merged);
-  const ready = gaps.filter((g) => g.readyForEntryMath).length;
   console.log(`Wrote ${args.out ?? args.packet}`);
-  console.log(`Enriched symbols: ${enrichments.map((e) => e.symbol).join(", ")}`);
-  console.log(`Ready for full shortlist math: ${ready}/${gaps.length}`);
-  for (const gap of gaps.filter((g) => !g.readyForEntryMath)) {
-    console.log(`- ${gap.symbol}: missing ${gap.missing.join(", ")}`);
-  }
+  console.log(`Enriched: ${enrichments.map((e) => e.symbol).join(", ")}`);
+  console.log(`Ready: ${gaps.filter((g) => g.readyForEntryMath).length}/${gaps.length}`);
   console.log(`Next: pnpm shortlist -- --packet ${args.out ?? args.packet} --now HH:mm`);
 }
 

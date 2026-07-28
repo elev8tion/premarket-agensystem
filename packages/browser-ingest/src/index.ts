@@ -7,3 +7,8 @@ export * from "./playwright-capture.js";
 export * from "./enrich.js";
 export * from "./parse-enrichment-html.js";
 export * from "./playwright-enrich.js";
+export * from "./sources.js";
+export * from "./session-paths.js";
+export * from "./adapters/gainers-adapter.js";
+export * from "./enrichment-pipeline.js";
+export * from "./session-runner.js";

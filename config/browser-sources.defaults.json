@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "defaultGainersSourceId": "stockanalysis-premarket-gainers",
+  "gainersSources": [
+    {
+      "id": "stockanalysis-premarket-gainers",
+      "displayName": "StockAnalysis premarket gainers",
+      "enabled": true,
+      "url": "https://stockanalysis.com/markets/premarket/gainers/",
+      "tableSelector": "table",
+      "parserId": "generic-table",
+      "timeoutMs": 45000,
+      "notes": "Public premarket gainers table; wait for tbody rows",
+      "fixtureHtmlPath": "fixtures/browser-research/sources/default-gainers.fixture.html"
+    },
+    {
+      "id": "barchart-premarket-advances",
+      "displayName": "Barchart pre-market percent advances",
+      "enabled": true,
+      "url": "https://www.barchart.com/stocks/pre-market-trading/percent-change/advances",
+      "tableSelector": "table",
+      "parserId": "generic-table",
+      "timeoutMs": 45000,
+      "notes": "Fallback; may filter low-priced names"
+    },
+    {
+      "id": "local-fixture-gainers",
+      "displayName": "Local fixture gainers table",
+      "enabled": true,
+      "url": "file://fixtures/browser-research/sample-gainers-table.html",
+      "tableSelector": "table#gainers",
+      "parserId": "generic-table",
+      "timeoutMs": 15000,
+      "fixtureHtmlPath": "fixtures/browser-research/sample-gainers-table.html",
+      "notes": "Offline / CI fixture source"
+    }
+  ],
+  "symbolEnrichment": {
+    "maxSymbols": 20,
+    "allowPartial": true,
+    "retryOnce": true,
+    "pageTemplates": [
+      {
+        "id": "stockanalysis-symbol",
+        "enabled": false,
+        "urlTemplate": "https://stockanalysis.com/stocks/{symbol}/",
+        "notes": "Enable after site-specific enrichment parser is validated"
+      },
+      {
+        "id": "yahoo-quote",
+        "enabled": false,
+        "urlTemplate": "https://finance.yahoo.com/quote/{symbol}/",
+        "notes": "ADV and news; needs dedicated parser"
+      }
+    ]
+  },
+  "session": {
+    "artifactRoot": "fixtures/browser-research/sessions",
+    "writeCycleSubdirs": true
+  }
+}
